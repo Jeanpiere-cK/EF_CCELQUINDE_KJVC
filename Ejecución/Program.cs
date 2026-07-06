@@ -21,7 +21,7 @@ namespace Ejecución
             Grafo g = new Grafo(8);
             g.GenerarMatriz();
 
-            Console.WriteLine("\n═══ MATRIZ DE ADYACENCIA (1 = Conexión, 0 = Sin Conexión) ═══");
+            Console.WriteLine("\n═══ MATRIZ (1 = Conexión, 0 = Sin Conexión) ═══");
             g.MostrarMatriz();
             Console.WriteLine("═════════════════════════════════════════════════════════════");
             Console.WriteLine("Presione una tecla para armar los pasillos comerciales...");
@@ -63,7 +63,7 @@ namespace Ejecución
                     case 3:
                         Console.Clear();
                         Console.WriteLine("╔════════════════════════════════════════════╗");
-                        Console.WriteLine("      OPTIMIZACIÓN DE RUTA (DESDE ENTRADA)    ");
+                        Console.WriteLine("      RUTA MAS CORTA A SEGUIR -> DESTINO      ");
                         Console.WriteLine("╚════════════════════════════════════════════╝");
 
                         for (int i = 0; i < 8; i++)
@@ -71,8 +71,8 @@ namespace Ejecución
                             Console.WriteLine("- " + g.nombres[i]);
                         }
 
-                        Console.WriteLine("=====================================");
-                        Console.Write("Escriba el nombre del local de DESTINO: ");
+                        Console.WriteLine("═══════════════════════════════════════════════════");
+                        Console.Write("Escriba el nombre del local de DESTINO(EN MAYUSCULAS): ");
 
                         string destinoNom = Console.ReadLine();
 
@@ -83,7 +83,7 @@ namespace Ejecución
                         break;
 
                     case 0:
-                        Console.WriteLine("\nGracias por usar el sistema de El Quinde. ¡Hasta luego!");
+                        Console.WriteLine("\nGracias por usar el sistema guía de El Quinde. ¡Hasta luego!");
                         Console.ReadKey();
                         break;
 

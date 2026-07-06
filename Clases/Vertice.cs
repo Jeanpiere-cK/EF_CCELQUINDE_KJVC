@@ -10,6 +10,7 @@ namespace Clases
     {
         public string dato;
         public ListaAristas ls;
+
         public Vertice(string Dato) 
         {
             dato = Dato;

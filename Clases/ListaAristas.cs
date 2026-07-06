@@ -39,10 +39,8 @@ namespace Clases
         {
             if (primero == null)
             {
-                Console.WriteLine("No hay pasillos de salida disponibles.");
                 return;
             }
-
             int contador = 1;
             Console.WriteLine(contador + ". " + primero.final.dato + " [A " + primero.distancia + " metros]");
 

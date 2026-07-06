@@ -11,7 +11,7 @@ namespace Clases
         public ListaSimple l_vertices = new ListaSimple();
         public int[,] ma;
         public string UbicacionActual = "ENTRADA";
-        public string[] nombres = { "ENTRADA", "METRO", "PATIO COMIDAS", "SAGA", "CINEPLANET", "KFC", "PIONIER", "CURACAO" };
+        public string[] nombres = { "ENTRADA", "METRO", "PATIO COMIDAS", "SAGA", "CINEMARAMA", "KFC", "PIONIER", "CURACAO"};
 
         public Grafo(int cant)
         {
@@ -89,16 +89,28 @@ namespace Clases
             Console.WriteLine(" TU UBICACIÓN ACTUAL: " + v.dato);
             Console.WriteLine("==============================================");
 
-            if (v.ls != null) v.ls.Mostrar();
-            else Console.WriteLine("No hay pasillos de salida disponibles.");
+            if (v.ls != null)
+            {
+                v.ls.Mostrar();
+            }
+            else
+            {
+                Console.WriteLine("No hay pasillos de salida disponibles.");
+            }
 
-            Console.Write("\nDigite el número del pasillo (0 para salir al menú): ");
+            Console.Write("\nEscriba el número del pasillo (0 para salir al menú): ");
             int opcion = int.Parse(Console.ReadLine());
 
-            if (opcion == 0) return;
+            if (opcion == 0)
+            { 
+                return;
+            }
 
             ListaAristas temp = v.ls;
-            if (opcion > 1 && temp != null) temp = temp.sig; 
+            if (opcion > 1 && temp != null)
+            {
+                temp = temp.sig;
+            }
 
             if (temp != null && temp.primero != null)
             {
@@ -123,7 +135,10 @@ namespace Clases
         public void CalcularRutaCorta(string nombreDestino)
         {
             Vertice origen = l_vertices.Buscar(0);
-            if (origen == null || origen.dato == nombreDestino) return;
+            if (origen == null || origen.dato == nombreDestino)
+            {
+                return;   
+            }
 
             Console.WriteLine("\n[RUTA MÁS CORTA]");
 
@@ -165,9 +180,9 @@ namespace Clases
             Console.WriteLine("                       PLANO DE PASILLOS - EL QUINDE                            ");
             Console.WriteLine("════════════════════════════════════════════════════════════════════════════════\n");
 
-            Console.WriteLine("               ┌───[15m]──> METRO ───[35m]──> CURACAO");
+            Console.WriteLine("               ┌───[15m]──> CURACAO ───[35m]──> METRO");
             Console.WriteLine("               │");
-            Console.WriteLine("    ENTRADA ───┼───[40m]──> PATIO DE COMIDAS ───┬───[20m]──> CINEPLANET");
+            Console.WriteLine("    ENTRADA ───┼───[40m]──> PATIO DE COMIDAS ───┬───[20m]──> CINERAMA");
             Console.WriteLine("               │                              └───[50m]──> KFC");
             Console.WriteLine("               │");
             Console.WriteLine("               └───[25m]──> SAGA ───[30m]──> PIONIER\n");
